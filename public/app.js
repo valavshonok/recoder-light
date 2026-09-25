@@ -77,6 +77,7 @@ async function startRecording() {
 
     stream = await navigator.mediaDevices.getDisplayMedia({
       video: {
+        displaySurface: "monitor",
         frameRate: { ideal: 15, max: 30 },
       },
       audio: false,
