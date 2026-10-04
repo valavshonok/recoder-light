@@ -65,6 +65,23 @@
       .log-entry.success {
         color: #687;
       }
+
+      #contestLink {
+        color: #707070;
+        text-decoration: none;
+        cursor: not-allowed;
+        pointer-events: none;
+        opacity: 0.5;
+        user-select: none;
+      }
+
+      #contestLink.active {
+        color: #007bff;
+        cursor: pointer;
+        pointer-events: auto;
+        opacity: 1;
+        user-select: auto;
+      }
     </style>
   </head>
 
@@ -77,6 +94,23 @@
       <div>КТбо1-10 Иванов Иван Иванович Лаба</div>
     </div>
 
+    <br />
+    <br />
+
+    <span>
+      Ссылка на контест:
+      <a
+        id="contestLink"
+        href="https://aip2026.contest.codeforces.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        https://aip2026.contest.codeforces.com
+      </a>
+    </span>
+
+    <br />
+    <br />
     <br />
 
     <input

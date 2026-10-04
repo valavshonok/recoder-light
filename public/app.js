@@ -15,6 +15,8 @@ const startButton = document.getElementById("startButton");
 
 const stopButton = document.getElementById("stopButton");
 
+const contestLink = document.getElementById("contestLink");
+
 const recordingNameInput = document.getElementById("recordingName");
 
 const logElement = document.getElementById("log");
@@ -35,6 +37,16 @@ function addLog(text, type = "") {
   logElement.appendChild(entry);
 
   logElement.scrollTop = logElement.scrollHeight;
+}
+
+function setContestLinkActive(active) {
+  if (active) {
+    contestLink.classList.add("active");
+    contestLink.setAttribute("aria-disabled", "false");
+  } else {
+    contestLink.classList.remove("active");
+    contestLink.setAttribute("aria-disabled", "true");
+  }
 }
 
 /*
@@ -178,6 +190,8 @@ async function startRecording() {
 
     recordingNameInput.disabled = true;
 
+    setContestLinkActive(true);
+
     addLog(`Идёт запись: ${recordingName}`);
   } catch (error) {
     console.error(error);
@@ -192,6 +206,8 @@ async function startRecording() {
 
     isRecording = false;
     isStopping = false;
+
+    setContestLinkActive(false);
 
     addLog("Запись не запущена");
   }
@@ -323,6 +339,8 @@ async function finishRecording() {
     stopButton.disabled = true;
 
     recordingNameInput.disabled = false;
+
+    setContestLinkActive(false);
   }
 }
 
