@@ -1,135 +1,128 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8" />
 
-    <title>Screen Recorder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        max-width: 700px;
-        margin: 50px auto;
-        padding: 20px;
-      }
+  <title>Screen Recorder</title>
 
-      input {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 12px;
-        margin-bottom: 15px;
-        font-size: 16px;
-      }
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 20px;
+    }
 
-      button {
-        padding: 12px 20px;
-        margin-right: 10px;
-        cursor: pointer;
-      }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
 
-      button:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-      }
+    button {
+      padding: 12px 20px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
 
-      #status {
-        margin-top: 20px;
-        padding: 15px;
-        background: #f1f1f1;
-      }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
 
-      .log {
-        margin-top: 20px;
-        padding: 10px 14px;
-        height: 180px;
-        overflow-y: auto;
-        box-sizing: border-box;
-        background: #f5f5f5;
-        border: 1px solid #e0e0e0;
-        border-radius: 5px;
-        font-size: 13px;
-        color: #777;
-      }
+    #status {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f1f1f1;
+    }
 
-      .log-entry {
-        padding: 4px 0;
-        line-height: 1.4;
-      }
+    .log {
+      margin-top: 20px;
+      padding: 10px 14px;
+      height: 180px;
+      overflow-y: auto;
+      box-sizing: border-box;
+      background: #f5f5f5;
+      border: 1px solid #e0e0e0;
+      border-radius: 5px;
+      font-size: 13px;
+      color: #777;
+    }
 
-      .log-entry.error {
-        color: #a66;
-      }
+    .log-entry {
+      padding: 4px 0;
+      line-height: 1.4;
+    }
 
-      .log-entry.success {
-        color: #687;
-      }
+    .log-entry.error {
+      color: #a66;
+    }
 
-      #contestLink {
-        color: #707070;
-        text-decoration: none;
-        cursor: not-allowed;
-        pointer-events: none;
-        opacity: 0.5;
-        user-select: none;
-      }
+    .log-entry.success {
+      color: #687;
+    }
 
-      #contestLink.active {
-        color: #007bff;
-        cursor: pointer;
-        pointer-events: auto;
-        opacity: 1;
-        user-select: auto;
-      }
-    </style>
-  </head>
+    #contestLink {
+      color: #707070;
+      text-decoration: none;
+      cursor: not-allowed;
+      pointer-events: none;
+      opacity: 0.5;
+      user-select: none;
+    }
 
-  <body>
-    <h1>Запись экрана</h1>
+    #contestLink.active {
+      color: #007bff;
+      cursor: pointer;
+      pointer-events: auto;
+      opacity: 1;
+      user-select: auto;
+    }
+  </style>
+</head>
 
-    <div>
-      Примеры названия:
-      <div>КТбо1-10 Иванов Иван Иванович Тест</div>
-      <div>КТбо1-10 Иванов Иван Иванович Лаба</div>
-    </div>
+<body>
+  <h1>Запись экрана</h1>
 
-    <br />
-    <br />
+  <div>
+    Примеры названия:
+    <div>КТбо1-10 Иванов Иван Иванович Тест</div>
+    <div>КТбо1-10 Иванов Иван Иванович Лаба</div>
+  </div>
 
-    <span>
-      Ссылка на контест:
-      <a
-        id="contestLink"
-        href="https://aip2026.contest.codeforces.com"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        https://aip2026.contest.codeforces.com
-      </a>
-    </span>
+  <br />
+  <br />
 
-    <br />
-    <br />
-    <br />
+  <span>
+    Ссылка на контест:
+    <a id="contestLink" href="https://official.contest.yandex.ru/contest/105743/" target="_blank"
+      rel="noopener noreferrer">
+      https://official.contest.yandex.ru/contest/105743/
+    </a>
+  </span>
 
-    <input
-      id="recordingName"
-      type="text"
-      maxlength="200"
-      placeholder="Название записи"
-    />
+  <br />
+  <br />
+  <br />
 
-    <div>
-      <button id="startButton" type="button">Начать запись</button>
+  <input id="recordingName" type="text" maxlength="200" placeholder="Название записи" />
 
-      <button id="stopButton" type="button" disabled>Остановить запись</button>
-    </div>
+  <div>
+    <button id="startButton" type="button">Начать запись</button>
 
-    <div id="log" class="log">
-      <div class="log-entry">Готов к записи</div>
-    </div>
+    <button id="stopButton" type="button" disabled>Остановить запись</button>
+  </div>
 
-    <script src="/app.js"></script>
-  </body>
+  <div id="log" class="log">
+    <div class="log-entry">Готов к записи</div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+
 </html>
